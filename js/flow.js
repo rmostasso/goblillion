@@ -138,8 +138,9 @@
     var rand = rules.rng(seed);
     for (var t = 6; t >= 1; t--) {
       var names = prompt.a.filter(function (a) { return a[1] === t; }).map(function (a) { return a[0]; });
-      var show = t === 6 ? names.length : max;
-      if (names.length) out.push({ t: t, names: rules.shuffle(names, rand).slice(0, show), more: Math.max(0, names.length - show) });
+      // prompt.h: crude names. They count when typed but are only ever part of "and 12 more".
+      var open = prompt.h ? names.filter(function (n) { return prompt.h.indexOf(n) < 0; }) : names, show = Math.min(open.length, t === 6 ? open.length : max);
+      if (open.length) out.push({ t: t, names: rules.shuffle(open, rand).slice(0, show), more: names.length - show });
     }
     // Two jokes at most and no count: the rest stay a surprise.
     if (prompt.j) out.push({ t: rules.JOKE, names: rules.shuffle(prompt.j.filter(function (j) { return !j[3]; }).map(function (j) { return j[0]; }), rand).slice(0, 2), more: 0 });

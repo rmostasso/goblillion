@@ -13,7 +13,7 @@
     name: NAME,
     topTier: 'One in a ' + NAME,
     saveKey: 'delve.v1',
-    shortNotice: 'Unofficial fan-made game.',
+    shortNotice: ONLINE ? 'Unofficial fan-made game. Suggested for ages 14+ (some crude jokes).' : 'Unofficial fan-made game.',
     dataNotice: 'Game data provided by Blizzard Entertainment', // shown only while such data is in use
     privacy: ONLINE ? 'Nothing you type is sent to us. It stays in this browser.'
       : 'Only answers you submit are sent. The time each one arrives is noted.',
@@ -21,7 +21,8 @@
       'Blizzard Entertainment, Inc., or affiliated with it. World of Warcraft\u00ae, Warcraft\u00ae and Blizzard Entertainment\u00ae are trademarks or ' +
       'registered trademarks of Blizzard Entertainment, Inc., in the U.S. and/or other countries.',
     format: 'Format inspired by Krillion (krillion.io); not affiliated with or endorsed by Krillion.',
-    art: 'All art in the game is original.',
+    art: ONLINE ? 'Art and sounds are original. Names and quoted lines from the games belong to Blizzard Entertainment or their owners. People mentioned are not involved.'
+      : 'All art in the game is original.',
     // Shown in How it works.
     missed: ONLINE ? 'Typed something right that was not on the list? You see it again after the game, but this website cannot collect answers.'
       : 'Typed something right that was not on the list? Submit it after the game and the goblins will look into it.',
@@ -30,7 +31,8 @@
       : 'Each question hides one gem. Those with 100 or more answers hide two, and the biggest can hide more.',
     broken: 'The question list did not load. Reload the page' + (ONLINE ? '.' : ', or download the game again.'),
     storage: ONLINE ? 'Your progress and what you type are stored in this browser and nowhere else. Nothing you type is sent to us. The game has no account and sets no cookies. ' +
-      'This page is hosted on GitHub Pages, so GitHub sees your IP address when you open it and may keep it in its logs.'
+      'GitHub hosts this page and logs visitors\' IP addresses for security. To erase your progress, clear this site\'s data. ' +
+      'Privacy or takedown requests: github.com/rmostasso/goblillion/issues (public).'
       : 'Your progress is stored in this browser. Only the answers you choose to submit are sent, each with its question and its day, and the time it arrives is noted. No name, no account, nothing about you or your browser.'
   };
   // A page on the same website can name a save of its own, so it never touches the one of the game.

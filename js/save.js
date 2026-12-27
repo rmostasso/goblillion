@@ -61,8 +61,7 @@
       });
     }
     if (Array.isArray(raw.seen)) {
-      raw.seen.forEach(function (x) { if (isId(x) && s.seen.indexOf(x) < 0) s.seen.push(x); });
-      s.seen = s.seen.slice(-MAX_SEEN);
+      raw.seen.slice(-MAX_SEEN).forEach(function (x) { if (isId(x) && s.seen.indexOf(x) < 0) s.seen.push(x); });
     }
     if (Array.isArray(raw.rejected)) {
       s.rejected = raw.rejected.filter(function (x) { return isObj(x) && isId(x.p) && text(x.x); })
